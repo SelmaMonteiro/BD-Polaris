@@ -1,0 +1,82 @@
+@startuml
+!theme cerulean-outline
+title <color:DarkBlue><size:16><b>Aplicativo de Monitoramento de Bem-Estar - POLARIS</b></size></color>
+
+left to right direction
+
+' Definindo cores personalizadas
+skinparam actor {
+  BackgroundColor LightBlue
+  BorderColor DarkBlue
+}
+
+skinparam usecase {
+  BackgroundColor LightGreen
+  BorderColor DarkGreen
+  FontColor DarkGreen
+}
+
+skinparam package {
+  BackgroundColor AliceBlue
+  BorderColor Navy
+  FontColor Navy
+}
+
+skinparam note {
+  BackgroundColor LightYellow
+  BorderColor Orange
+}
+
+actor "<color:DarkBlue><b>Usuário</b></color>" as user
+
+package "<color:Navy><b>Sistema Polaris</b></color>" {
+  usecase "<color:DarkGreen><b>Registrar humor\ne hábitos</b></color>" as UC1
+  usecase "<color:DarkGreen><b>Monitorar</b></color>" as UC2
+  usecase "<color:DarkGreen><b>Emitir alertas</b></color>" as UC3
+  usecase "<color:DarkGreen><b>Analisar dados</b></color>" as UC4
+  usecase "<color:DarkGreen><b>Exportar relatórios</b></color>" as UC5
+}
+
+' Conexões com cores
+user -[#Blue]-> UC1 : <color:Blue>registra</color>
+user -[#Blue]-> UC2 : <color:Blue>visualiza</color>
+user -[#Blue]-> UC3 : <color:Blue>recebe</color>
+user -[#Blue]-> UC4 : <color:Blue>analisa</color>
+user -[#Blue]-> UC5 : <color:Blue>exporta</color>
+
+' Notas explicativas com cores
+note top of user #LightYellow
+  <color:DarkRed><b>ATOR PRINCIPAL</b></color>
+  ----
+  Nesse modelo, o único ator identificado é o usuário,
+  que é o responsável por todas as ações dentro do
+  sistema.
+end note
+
+note bottom of UC5 #LightCyan
+  <color:DarkBlue><b>FUNCIONALIDADES DO SISTEMA</b></color>
+  ----
+  As funcionalidades mapeadas incluem o registro de
+  humor e hábitos, a visualização de dados integrados
+  de dispositivos vestíveis, a recepção de alertas
+  personalizados, além de geração e exportação de
+  relatórios com informações relevantes para seu
+  autocuidado e possível acompanhamento
+  profissional.
+end note
+
+' Legenda
+legend right
+  <color:DarkBlue><b>LEGENDA</b></color>
+  ----
+  <color:Blue>→</color> Interação do usuário
+  <color:LightBlue>👤</color> Ator (Usuário)
+  <color:LightGreen>⚪</color> Casos de Uso
+  <color:AliceBlue>📦</color> Sistema
+  ----
+  <color:DarkRed><b>Projeto:</b></color> POLARIS
+  <color:DarkRed><b>Tipo:</b></color> Diagrama de Caso de Uso
+  
+endlegend
+
+@enduml
